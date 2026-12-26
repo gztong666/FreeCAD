@@ -1383,24 +1383,31 @@ NaviCubeDraggableCmd::NaviCubeDraggableCmd()
     sStatusTip = sToolTipText;
     eType = Alter3DView;
 }
+static NaviCube* activeNaviCube()
+{
+    auto* view = qobject_cast<View3DInventor*>(getMainWindow()->activeWindow());
+    auto* viewer = view ? view->getViewer() : nullptr;
+    return viewer ? viewer->getNaviCube() : nullptr;
+}
+
 void NaviCubeDraggableCmd::activated(int iMsg)
 {
-    auto view = qobject_cast<View3DInventor*>(getMainWindow()->activeWindow());
-    view->getViewer()->getNaviCube()->setDraggable(iMsg == 1 ? true : false);
+    if (auto* cube = activeNaviCube()) {
+        cube->setDraggable(iMsg == 1);
+    }
 }
+
 bool NaviCubeDraggableCmd::isActive()
 {
-    Gui::MDIView* view = Gui::getMainWindow()->activeWindow();
-    if (view && view->isDerivedFrom<Gui::View3DInventor>()) {
-        bool check = _pcAction->isChecked();
-        auto view = qobject_cast<View3DInventor*>(getMainWindow()->activeWindow());
-        bool mode = view->getViewer()->getNaviCube()->isDraggable();
-        if (mode != check) {
-            _pcAction->setChecked(mode);
-        }
-        return true;
+    auto* cube = activeNaviCube();
+    if (!cube) {
+        return false;
     }
-    return false;
+    const bool mode = cube->isDraggable();
+    if (mode != _pcAction->isChecked()) {
+        _pcAction->setChecked(mode);
+    }
+    return true;
 }
 Gui::Action* NaviCubeDraggableCmd::createAction()
 {
