@@ -520,7 +520,7 @@ void PropertyPartShape::Restore(Base::XMLReader& reader)
                 }
                 else {
                     // version mismatch, signal for regenerating.
-                    static const char* warnedDoc = 0;
+                    static std::string warnedDoc;
                     if (warnedDoc != owner->getDocument()->getName()) {
                         warnedDoc = owner->getDocument()->getName();
                         FC_WARN(
