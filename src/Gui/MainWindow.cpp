@@ -63,6 +63,7 @@
 #endif
 
 #include <algorithm>
+#include <iterator>
 #include <vector>
 #include <boost/algorithm/string/predicate.hpp>
 
@@ -1083,11 +1084,9 @@ bool MainWindow::closeAllDocuments(bool close)
     MDIView* activeView = this->activeWindow();
     App::Document* activeDoc = (activeView ? activeView->getAppDocument() : nullptr);
     if (activeDoc) {
-        for (auto it = ++docs.begin(); it != docs.end(); it++) {
-            if (*it == activeDoc) {
-                docs.erase(it);
-                docs.insert(docs.begin(), activeDoc);
-            }
+        auto it = std::find(docs.begin(), docs.end(), activeDoc);
+        if (it != docs.end()) {
+            std::rotate(docs.begin(), it, std::next(it));
         }
     }
 
