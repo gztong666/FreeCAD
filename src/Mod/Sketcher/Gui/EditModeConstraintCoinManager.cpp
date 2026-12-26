@@ -235,6 +235,9 @@ Restart:
                             midpos = Base::Vector3d(0, 0, 0);
 
                             std::vector<Base::Vector3d> poles = bsp->getPoles();
+                            if (poles.empty()) {
+                                continue;
+                            }
 
                             // Move center of gravity towards start not to collide with bspline
                             // degree information.
