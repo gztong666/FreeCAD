@@ -1202,8 +1202,10 @@ void CmdTechDrawCosmeticEraser::activated(int iMsg)
                 }
             } else if (geomType == "Vertex") {
                 TechDraw::VertexPtr tdv = objFeat->getProjVertexByIndex(idx);
-                if (!tdv)
+                if (!tdv) {
                     Base::Console().message("CMD::eraser - geom: {} not found!\n", idx);
+                    continue;
+                }
 
                 std::string delTag = tdv->getCosmeticTag();
                 if (delTag.empty())
