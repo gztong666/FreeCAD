@@ -744,11 +744,11 @@ Expression::Component* Expression::Component::copy() const {
 }
 
 Expression::Component* Expression::Component::eval() const {
-    auto res = new Component(comp);
+    auto res = std::make_unique<Component>(comp);
     if(e1) res->e1 = e1->eval();
     if(e2) res->e2 = e2->eval();
     if(e3) res->e3 = e3->eval();
-    return res;
+    return res.release();
 }
 
 Py::Object Expression::Component::get(const Expression *owner, const Py::Object &pyobj) const {
