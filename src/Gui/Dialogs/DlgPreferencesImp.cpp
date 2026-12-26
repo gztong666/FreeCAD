@@ -914,6 +914,9 @@ void DlgPreferencesImp::applyChanges()
 
     for (int i = 0; i < ui->groupWidgetStack->count(); i++) {
         auto pagesStackWidget = qobject_cast<QStackedWidget*>(ui->groupWidgetStack->widget(i));
+        if (!pagesStackWidget) {
+            continue;
+        }
 
         for (int j = 0; j < pagesStackWidget->count(); j++) {
             QWidget* page = pagesStackWidget->widget(j);
