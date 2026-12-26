@@ -2155,7 +2155,7 @@ float MeshRefPointToPoints::GetAverageEdgeLength(PointIndex index) const
     for (PointIndex it : n) {
         len += Base::Distance(p, rPoints[it]);
     }
-    return (len / n.size());
+    return n.empty() ? 0.0F : len / n.size();
 }
 
 const std::set<PointIndex>& MeshRefPointToPoints::operator[](PointIndex pos) const
